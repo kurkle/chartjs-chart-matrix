@@ -21,6 +21,7 @@ export default class MatrixElement extends Element<MatrixProps, MatrixOptions> {
 
   width = MatrixElement.defaults.width
   height = MatrixElement.defaults.height
+  skip = false
 
   constructor(cfg: MatrixProps) {
     super()
