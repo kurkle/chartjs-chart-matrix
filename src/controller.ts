@@ -65,23 +65,18 @@ export default class MatrixController extends DatasetController<
     const sharedOptions = this.getSharedOptions(firstOpts)
 
     for (let i = start; i < start + count; i++) {
-      let x: number
-      let y: number
-
-      if (reset) {
-        x = xScale.getBasePixel()
-        y = yScale.getBasePixel()
-      } else {
-        const parsed = this.getParsed(i)
-        x = xScale.getPixelForValue(parsed.x)
-        y = yScale.getPixelForValue(parsed.y)
-      }
+      const parsed = this.getParsed(i)
+      const xPixel = xScale.getPixelForValue(parsed.x)
+      const yPixel = yScale.getPixelForValue(parsed.y)
+      const x = reset ? xScale.getBasePixel() : xPixel
+      const y = reset ? yScale.getBasePixel() : yPixel
 
       const options = this.resolveDataElementOptions(i, mode)
       const { width, height, anchorX, anchorY } = options
       const properties = {
         height,
         options,
+        skip: !Number.isFinite(xPixel) || !Number.isFinite(yPixel),
         width,
         x: resolveX(anchorX, x, width),
         y: resolveY(anchorY, y, height),
@@ -100,7 +95,9 @@ export default class MatrixController extends DatasetController<
     let i: number, ilen: number
 
     for (i = 0, ilen = data.length; i < ilen; ++i) {
-      data[i].draw(ctx)
+      if (!data[i].skip) {
+        data[i].draw(ctx)
+      }
     }
   }
 }
