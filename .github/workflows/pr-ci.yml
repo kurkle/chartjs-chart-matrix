@@ -35,14 +35,13 @@ jobs:
         with:
           node-version: 26
           cache: npm
-      - name: Install dependencies
-        run: npm clean-install --ignore-scripts
-      - name: Build
-        run: npm run build
+      # The action installs and builds both the pull request and the base itself.
+      # Only rollup writes the measured files; any other command that starts
+      # writing .js or .cjs files to dist/ must be added to build-script.
       - name: Compressed size
         uses: preactjs/compressed-size-action@v3
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           pattern: "./dist/*.{js,cjs}"
-          build-script: npm run build
-          install-script: npm ci --ignore-scripts
+          build-script: npx --no-install rollup -c
+          install-script: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
