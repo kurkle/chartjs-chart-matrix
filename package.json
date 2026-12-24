@@ -34,7 +34,7 @@
     "globals": "^17.0.0",
     "playwright": "^1.63.0",
     "png-to-ico": "^3.0.2",
-    "rollup": "^4.21.2",
+    "rollup": "^5.2.0",
     "rollup-plugin-analyzer": "^4.0.0",
     "rollup-plugin-cleanup": "^3.2.1",
     "semantic-release": "^26.0.3",
